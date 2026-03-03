@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Student Registration</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+    <style>
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+        :root {
+            --ink: #0f0e0c; --paper: #f5f0e8; --gold: #c9a84c;
+            --gold-light: #e8d49a; --rust: #b94f2a; --cream: #faf7f0;
+            --shadow: rgba(15,14,12,0.12);
+        }
+        body {
+            min-height: 100vh;
+            background-color: var(--paper);
+            background-image:
+                    radial-gradient(ellipse at 10% 20%, rgba(201,168,76,0.08) 0%, transparent 50%),
+                    radial-gradient(ellipse at 90% 80%, rgba(185,79,42,0.06) 0%, transparent 50%);
+            font-family: 'DM Sans', sans-serif;
+            display: flex; align-items: center; justify-content: center;
+            padding: 40px 20px;
+        }
+        .page-wrap { width: 100%; max-width: 560px; animation: rise 0.8s cubic-bezier(0.22,1,0.36,1) both; }
+        @keyframes rise { from { opacity:0; transform:translateY(30px); } to { opacity:1; transform:translateY(0); } }
+        .header { text-align: center; margin-bottom: 40px; }
+        .seal {
+            width: 72px; height: 72px; margin: 0 auto 20px;
+            border: 2px solid var(--gold); border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            background: var(--cream);
+            box-shadow: 0 0 0 6px rgba(201,168,76,0.15), 0 8px 32px var(--shadow);
+            animation: pulse 3s ease-in-out infinite;
+        }
+        @keyframes pulse {
+            0%,100% { box-shadow: 0 0 0 6px rgba(201,168,76,0.15), 0 8px 32px var(--shadow); }
+            50%      { box-shadow: 0 0 0 10px rgba(201,168,76,0.25), 0 8px 32px var(--shadow); }
+        }
+        .seal svg { width: 36px; height: 36px; fill: var(--gold); }
+        h1 { font-family:'Playfair Display',serif; font-size:clamp(2rem,5vw,2.8rem); font-weight:900; color:var(--ink); letter-spacing:-0.02em; line-height:1.1; }
+        h1 span { color: var(--rust); }
+        .subtitle { margin-top:8px; font-size:0.875rem; font-weight:300; color:#7a7060; letter-spacing:0.12em; text-transform:uppercase; }
+        .divider { display:flex; align-items:center; gap:12px; margin:24px auto 0; width:60%; }
+        .divider::before,.divider::after { content:''; flex:1; height:1px; background:linear-gradient(to right,transparent,var(--gold)); }
+        .divider::after { background:linear-gradient(to left,transparent,var(--gold)); }
+        .divider-dot { width:6px; height:6px; background:var(--gold); border-radius:50%; flex-shrink:0; }
+        .card {
+            background: var(--cream);
+            border: 1px solid rgba(201,168,76,0.25);
+            border-radius: 4px;
+            padding: 48px 52px;
+            box-shadow: 0 2px 0 rgba(201,168,76,0.3), 0 20px 60px var(--shadow), inset 0 1px 0 rgba(255,255,255,0.8);
+            position: relative; overflow: hidden;
+        }
+        .card::before { content:''; position:absolute; top:0; left:0; right:0; height:3px; background:linear-gradient(90deg,var(--rust),var(--gold),var(--rust)); }
+        .card::after { content:'"'; position:absolute; bottom:-20px; right:24px; font-family:'Playfair Display',serif; font-size:180px; color:rgba(201,168,76,0.06); line-height:1; pointer-events:none; }
+        .field-grid { display:flex; flex-direction:column; gap:20px; }
+        .field { display:flex; flex-direction:column; gap:6px; }
+        label { font-size:0.7rem; font-weight:500; letter-spacing:0.15em; text-transform:uppercase; color:#7a7060; }
+        label .req { color:var(--rust); margin-left:2px; }
+        input {
+            width:100%; padding:12px 14px; background:white;
+            border:1px solid rgba(15,14,12,0.15); border-radius:3px;
+            font-family:'DM Sans',sans-serif; font-size:0.95rem; color:var(--ink);
+            transition:border-color 0.2s,box-shadow 0.2s; appearance:none; outline:none;
+        }
+        input::placeholder { color:#c0b8a8; }
+        input:focus { border-color:var(--gold); box-shadow:0 0 0 3px rgba(201,168,76,0.15); }
+        .submit-wrap { margin-top:36px; }
+        button[type="submit"] {
+            width:100%; padding:15px 24px; background:var(--ink); color:var(--gold-light);
+            border:none; border-radius:3px; font-family:'DM Sans',sans-serif;
+            font-size:0.8rem; font-weight:500; letter-spacing:0.2em; text-transform:uppercase;
+            cursor:pointer; position:relative; overflow:hidden; transition:background 0.25s,transform 0.15s;
+        }
+        button[type="submit"]::before {
+            content:''; position:absolute; inset:0;
+            background:linear-gradient(90deg,transparent 0%,rgba(201,168,76,0.15) 50%,transparent 100%);
+            transform:translateX(-100%); transition:transform 0.5s;
+        }
+        button[type="submit"]:hover::before { transform:translateX(100%); }
+        button[type="submit"]:hover { background:#1e1c18; transform:translateY(-1px); }
+        button[type="submit"]:active { transform:translateY(0); }
+        .footer { text-align:center; margin-top:28px; font-size:0.72rem; color:#b0a898; letter-spacing:0.08em; }
+        @media (max-width:540px) { .card { padding:32px 24px; } }
+    </style>
+</head>
+<body>
+<div class="page-wrap">
+    <div class="header">
+        <div class="seal">
+            <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                <path d="M12 2L3 7v5c0 5.25 3.75 10.15 9 11.35C17.25 22.15 21 17.25 21 12V7L12 2zm0 10.5c-1.38 0-2.5-1.12-2.5-2.5S10.62 7.5 12 7.5 14.5 8.62 14.5 10 13.38 12.5 12 12.5zM8 16.5c0-1.33 2.67-2 4-2s4 .67 4 2v.5H8v-.5z"/>
+            </svg>
+        </div>
+        <h1>Student <span>Registration</span></h1>
+        <p class="subtitle">Academic Enrollment Portal</p>
+        <div class="divider"><div class="divider-dot"></div></div>
+    </div>
+
+    <div class="card">
+        <form id="studentForm" action="/student" method="post" novalidate>
+            <div class="field-grid">
+
+                <div class="field">
+                    <label for="rollno">Roll <span class="req">*</span></label>
+                    <input type="number" id="rollno" name="rollno" placeholder="e.g. 2024001" min="1" required />
+                </div>
+
+                <div class="field">
+                    <label for="name">Name <span class="req">*</span></label>
+                    <input type="text" id="name" name="name" placeholder="Enter your full name" required />
+                </div>
+
+                <div class="field">
+                    <label for="age">Age <span class="req">*</span></label>
+                    <input type="number" id="age" name="age" placeholder="e.g. 19" min="5" max="100" required />
+                </div>
+
+                <div class="field">
+                    <label for="email">Email <span class="req">*</span></label>
+                    <input type="email" id="email" name="email" placeholder="student@university.edu" required />
+                </div>
+
+            </div>
+            <div class="submit-wrap">
+                <button type="submit">Enroll Student &rarr;</button>
+            </div>
+        </form>
+    </div>
+
+    <p class="footer">All fields marked <span style="color:var(--rust)">*</span> are required &nbsp;&middot;&nbsp; Academic Year 2024&ndash;25</p>
+</div>
+
+<script>
+    document.getElementById('studentForm').addEventListener('submit', function(e) {
+        const rollno = document.getElementById('rollno').value.trim();
+        const name   = document.getElementById('name').value.trim();
+        const age    = document.getElementById('age').value.trim();
+        const email  = document.getElementById('email').value.trim();
+        let valid = true;
+
+        if (!rollno) { highlight(document.getElementById('rollno')); valid = false; }
+        if (!name)   { highlight(document.getElementById('name'));   valid = false; }
+        if (!age)    { highlight(document.getElementById('age'));    valid = false; }
+        if (!email)  { highlight(document.getElementById('email')); valid = false; }
+
+        if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+            highlight(document.getElementById('email')); valid = false;
+        }
+        if (age && (parseInt(age) < 5 || parseInt(age) > 100)) {
+            highlight(document.getElementById('age')); valid = false;
+        }
+        if (!valid) e.preventDefault();
+    });
+
+    function highlight(el) {
+        el.style.borderColor = '#b94f2a';
+        el.style.boxShadow = '0 0 0 3px rgba(185,79,42,0.15)';
+        el.focus();
+        setTimeout(() => { el.style.borderColor = ''; el.style.boxShadow = ''; }, 1800);
+    }
+</script>
+</body>
+</html>

@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Student Profile</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        * { margin:0; padding:0; box-sizing:border-box; }
+        body {
+            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+            background: linear-gradient(145deg, #6b48ff 0%, #00d4ff 100%);
+            min-height: 100vh;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        .container {
+            width: 100%;
+            max-width: 420px;
+        }
+        .card {
+            background: linear-gradient(135deg, rgba(30,30,60,0.75), rgba(20,20,50,0.85));
+            border-radius: 24px;
+            overflow: hidden;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.55);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.12);
+            transition: transform 0.3s ease;
+        }
+        .card:hover {
+            transform: translateY(-6px);
+        }
+        .header {
+            padding: 60px 30px 50px;
+            background: linear-gradient(135deg, #7c3aed, #60a5fa);
+            text-align: center;
+            position: relative;
+        }
+        .avatar {
+            width: 110px;
+            height: 110px;
+            background: linear-gradient(45deg, #ff9a9e, #fad0c4);
+            border-radius: 50%;
+            margin: 0 auto 20px;
+            border: 5px solid rgba(255,255,255,0.35);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3.6rem;
+            font-weight: 700;
+            color: white;
+            text-shadow: 0 2px 10px rgba(0,0,0,0.6);
+        }
+        .name {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 6px;
+            letter-spacing: -0.4px;
+        }
+        .roll {
+            font-size: 1.05rem;
+            opacity: 0.9;
+            font-weight: 500;
+        }
+        .details {
+            padding: 30px 28px 20px;
+        }
+        .info-row {
+            display: flex;
+            align-items: center;
+            margin-bottom: 22px;
+            font-size: 1.05rem;
+        }
+        .icon {
+            font-size: 1.5rem;
+            margin-right: 16px;
+            min-width: 28px;
+            text-align: center;
+            opacity: 0.9;
+        }
+        .label {
+            font-weight: 600;
+            color: #d1d5ff;
+            min-width: 100px;
+            opacity: 0.95;
+        }
+        .value {
+            font-weight: 500;
+            flex: 1;
+        }
+        .footer {
+            padding: 20px 28px;
+            text-align: center;
+            font-size: 0.88rem;
+            opacity: 0.7;
+            border-top: 1px solid rgba(255,255,255,0.08);
+            background: rgba(0,0,0,0.15);
+        }
+        .error {
+            background: rgba(0,0,0,0.5);
+            padding: 40px 30px;
+            border-radius: 20px;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="card" th:if="${student != null}">
+        <div class="header">
+            <div class="avatar" th:text="${student?.name?.substring(0,1) ?: '?'}"></div>
+            <div class="name" th:text="${student.name}">Newlyn Kiruba</div>
+            <div class="roll">Roll No. <span th:text="${student.rollNo}">—</span></div>
+        </div>
+
+        <div class="details">
+            <div class="info-row">
+                <span class="icon">🎂</span>
+                <span class="label">Age</span>
+                <span class="value" th:text="${student.age} + ' years'">—</span>
+            </div>
+            <div class="info-row">
+                <span class="icon">✉️</span>
+                <span class="label">Email</span>
+                <span class="value" th:text="${student.email}">—</span>
+            </div>
+            <div class="info-row">
+                <span class="icon">🏷️</span>
+                <span class="label">Roll No</span>
+                <span class="value" th:text="${student.rollNo}">—</span>
+            </div>
+        </div>
+
+        <div class="footer">
+            Student Profile • Generated on March 3, 2026
+        </div>
+    </div>
+
+    <div class="error" th:unless="${student != null}">
+        <h2>No student found</h2>
+        <p>Check the roll number or try again.</p>
+    </div>
+</div>
+
+</body>
+</html>
